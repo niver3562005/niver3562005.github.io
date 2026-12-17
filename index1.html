@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nivetha Ramanan — Software Engineering &amp; AI Portfolio</title>
+  <meta name="description" content="Portfolio of Nivetha Ramanan, BSc (Hons) IT (Artificial Intelligence) undergraduate at SLIIT. Full-stack web, REST API, and machine learning projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-hover: #fbfcfd;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0b6b5d;
+      --accent-soft: rgba(11, 107, 93, 0.1);
+      --accent-ink: #ffffff;
+      --tag-bg: #f1f5f9;
+      --tag-ink: #334155;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1117;
+        --surface: #111922;
+        --surface-hover: #16202b;
+        --ink: #e2e8f0;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --accent: #4fc9ae;
+        --accent-soft: rgba(79, 201, 174, 0.12);
+        --accent-ink: #06211b;
+        --tag-bg: #1e293b;
+        --tag-ink: #cbd5e1;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1117;
+      --surface: #111922;
+      --surface-hover: #16202b;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #1e293b;
+      --accent: #4fc9ae;
+      --accent-soft: rgba(79, 201, 174, 0.12);
+      --accent-ink: #06211b;
+      --tag-bg: #1e293b;
+      --tag-ink: #cbd5e1;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; transition: color 0.15s ease; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 64px 0 52px;
+      border-bottom: 1px solid var(--line);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 6vw, 3.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+    .lead {
+      font-size: 1.125rem;
+      max-width: 62ch;
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+    .lead strong { color: var(--ink); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.925rem;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .copy-feedback.show { opacity: 1; }
+
+    /* Sections */
+    section { padding: 52px 0 12px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 4px 0 0;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: var(--muted); }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .project-list {
+      display: grid;
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+      gap: 12px 36px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .project-card[hidden] { display: none; }
+    .project-meta h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin: 0 0 6px;
+    }
+    .project-kind {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .featured-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .project-body p { margin: 0 0 12px; max-width: 64ch; }
+    .project-body ul.bullets {
+      margin: 0 0 14px;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+    .project-body ul.bullets li { margin-bottom: 5px; }
+    .project-body ul.bullets strong { color: var(--ink); font-weight: 600; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .plinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .plinks a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .plinks a:hover { text-decoration: underline; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .skill-card h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+    .skill-card p { margin: 0; font-size: 0.95rem; color: var(--ink); }
+
+    /* Education & Certs */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+    }
+    .edu-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin: 0 0 4px;
+    }
+    .edu-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .edu-when {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .certs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .certs li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+    }
+    .certs li:first-child { border-top: none; }
+    .certs .when {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .certs b { font-weight: 600; }
+    .distinction {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 700px) {
+      .nav-links a.hide-sm { display: none; }
+      header.hero { padding: 44px 0 36px; }
+      .project-card {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+        gap: 10px;
+      }
+      .certs li {
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 18px;
+      }
+    }
+
+    @media print {
+      .nav-bar, .filters, .theme-btn, .copy-feedback { display: none !important; }
+      body { background: #fff; color: #000; }
+      .project-card, .skill-card, .edu-card, .certs { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand" href="#">nivetha<span>.dev</span></a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#projects">Projects</a>
+        <a class="hide-sm" href="#skills">Skills</a>
+        <a class="hide-sm" href="#learning">Education</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        Open to Software Engineering &amp; AI Internships
+      </div>
+      <p class="eyebrow">Colombo, Sri Lanka · BSc (Hons) IT, Artificial Intelligence · SLIIT</p>
+      <h1>Nivetha Ramanan</h1>
+      <p class="lead">
+        Software engineering intern candidate building <strong>full-stack web apps</strong> and <strong>REST APIs</strong> with TypeScript, React, Node.js, Java, and Python—and integrating <strong>LLM APIs and machine learning</strong> pipelines.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/niver3562005" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/nivetha-ramanan-2343413b3/" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn" id="copyEmail" type="button" data-email="niver3562005@gmail.com">
+          niver3562005@gmail.com
+        </button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite">Copied!</span>
+      </div>
+    </header>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Selected Projects</h2>
+          <p class="section-sub">Production-minded web apps, backend systems, and ML pipelines.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
+          <button class="filter-btn" type="button" data-filter="ai">AI &amp; ML</button>
+          <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+        </div>
+      </div>
+
+      <div class="project-list">
+        <article class="project-card" data-category="ai fullstack">
+          <div class="project-meta">
+            <h3>EchoEarth</h3>
+            <p class="project-kind">AI environmental observation platform</p>
+            <span class="featured-badge">Featured</span>
+          </div>
+          <div class="project-body">
+            <p>A platform for recording and reviewing environmental observations in Sri Lanka, using the Gemini API to analyse photos, audio, English, Sinhala and Tamil text, and GPS data.</p>
+            <ul class="bullets">
+              <li>React and TypeScript web app and an Android app, backed by a FastAPI REST API with SQL storage.</li>
+              <li>Structured JSON outputs from the LLM and mandatory human review of results.</li>
+              <li>Automated tests (backend unit tests with mocked AI calls, web tests, Firestore rules tests) and a QA report separating passed, skipped and mocked checks.</li>
+            </ul>
+            <ul class="tags">
+              <li>React</li><li>TypeScript</li><li>FastAPI</li><li>Gemini API</li><li>Kotlin</li><li>Firebase</li><li>Docker</li>
+            </ul>
+            <div class="plinks">
+              <a href="https://github.com/niver3562005/echoearth1" target="_blank" rel="noopener">Source on GitHub →</a>
+              <a href="https://github.com/niver3562005/echoearth1/blob/HEAD/TEST_REPORT.md" target="_blank" rel="noopener">Test Report →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="fullstack">
+          <div class="project-meta">
+            <h3>Safora</h3>
+            <p class="project-kind">Safety app · team project</p>
+          </div>
+          <div class="project-body">
+            <p>Full-stack safety application with user authentication, SOS alerts, live location sharing and safety-ranked routes.</p>
+            <ul class="tags">
+              <li>React</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>REST API</li>
+            </ul>
+            <div class="plinks">
+              <a href="https://github.com/IT25100689/Safora-Safer-Paths-Stronger-Support" target="_blank" rel="noopener">Source on GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="fullstack backend">
+          <div class="project-meta">
+            <h3>Restaurant Table Reservation System</h3>
+            <p class="project-kind">Web application · 6-member team</p>
+          </div>
+          <div class="project-body">
+            <p>Online table booking for customers, restaurant owners and administrators, with role-based authentication, reservation approval, reviews and an AI chatbot module, built in a layered Spring Boot architecture on MySQL.</p>
+            <ul class="tags">
+              <li>Java</li><li>Spring Boot</li><li>Spring Data JPA</li><li>MySQL</li><li>Thymeleaf</li>
+            </ul>
+            <div class="plinks">
+              <a href="https://github.com/aakilahamed2005/Restaurant-Table-Reservation-System" target="_blank" rel="noopener">Source on GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="backend fullstack">
+          <div class="project-meta">
+            <h3>ParkNGo</h3>
+            <p class="project-kind">Parking management · 6-member team</p>
+          </div>
+          <div class="project-body">
+            <p>Smart parking reservation and facility management system. Developed the parking facility and space-allocation module, applying the Strategy design pattern for nearest-entrance, EV, accessible and VIP allocation.</p>
+            <ul class="tags">
+              <li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>SQL Server</li><li>Tailwind CSS</li>
+            </ul>
+            <div class="plinks">
+              <a href="https://github.com/IT25101463/ParkNGo" target="_blank" rel="noopener">Source on GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="ai fullstack">
+          <div class="project-meta">
+            <h3>Student Burnout Analysis</h3>
+            <p class="project-kind">Machine learning · 6-member team</p>
+          </div>
+          <div class="project-body">
+            <p>A leakage-safe pipeline that predicts a student burnout score and risk level, served through a FastAPI service and a React web app. Built the stratified split and scaling stage, and trained and tuned the XGBoost regressor and SVM classifier.</p>
+            <ul class="bullets">
+              <li><strong>XGBoost regressor:</strong> test RMSE 0.938, R² 0.664.</li>
+              <li><strong>SVM classifier:</strong> test macro F1 0.603.</li>
+            </ul>
+            <ul class="tags">
+              <li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>FastAPI</li><li>React</li>
+            </ul>
+            <div class="plinks">
+              <a href="https://github.com/IT25101463/Student_burnout_analysis" target="_blank" rel="noopener">Source on GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="ai">
+          <div class="project-meta">
+            <h3>RAIDShift</h3>
+            <p class="project-kind">Research pipeline</p>
+          </div>
+          <div class="project-body">
+            <p>Tests whether a lightweight AI-generated-text detector generalizes to unseen LLMs, domains and adversarial attacks. TF-IDF baselines and a LoRA-fine-tuned DistilRoBERTa, with source-grouped splits to prevent leakage, config-driven runs and temperature-scaling calibration.</p>
+            <ul class="tags">
+              <li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li>
+            </ul>
+            <div class="plinks">
+              <a href="https://github.com/IT25101414/RAIDShift" target="_blank" rel="noopener">Source on GitHub →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Technical Skills</h2>
+          <p class="section-sub">Core languages, frameworks, data tools, and engineering practices.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Languages</h3>
+          <p>TypeScript, JavaScript, Python, Java, Kotlin, SQL</p>
+        </div>
+        <div class="skill-card">
+          <h3>Web &amp; APIs</h3>
+          <p>React, Node.js, Express, FastAPI, Spring Boot, REST APIs, Tailwind CSS</p>
+        </div>
+        <div class="skill-card">
+          <h3>Databases</h3>
+          <p>SQL Server, MySQL, SQLite, Firebase Firestore, Prisma</p>
+        </div>
+        <div class="skill-card">
+          <h3>AI &amp; Data</h3>
+          <p>Gemini API, prompt design, scikit-learn, XGBoost, PyTorch, pandas, NumPy</p>
+        </div>
+        <div class="skill-card">
+          <h3>Tools &amp; DevOps</h3>
+          <p>Git &amp; GitHub, Docker, Postman, Google Cloud, unit testing</p>
+        </div>
+        <div class="skill-card">
+          <h3>Spoken Languages</h3>
+          <p>English (fluent), Tamil (native), Sinhala (conversational)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning">
+      <div class="section-head">
+        <div>
+          <h2>Education &amp; Certificates</h2>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <h3>BSc (Hons) Information Technology, Artificial Intelligence</h3>
+          <p>Sri Lanka Institute of Information Technology (SLIIT)</p>
+        </div>
+        <span class="edu-when">2025 – 2028</span>
+      </div>
+
+      <ul class="certs">
+        <li>
+          <span><b>Professional Certificate in Python Programming</b>, IIT <span class="distinction">Distinction</span></span>
+          <span class="when">Apr – Aug 2026</span>
+        </li>
+        <li>
+          <span><b>Full Stack Developer Programme</b>, CODL, University of Moratuwa (Web Design, Front-End Web Development, Server-Side Web Programming)</span>
+          <span class="when">2026</span>
+        </li>
+        <li>
+          <span><b>Introduction to Generative AI</b>, Google</span>
+          <span class="when">Nov 2026</span>
+        </li>
+        <li>
+          <span><b>Google Cloud Fundamentals: Core Infrastructure</b>, Google</span>
+          <span class="when">Nov 2026</span>
+        </li>
+        <li>
+          <span><b>Certificate Course in Computer Applications</b>, University of Colombo <span class="distinction">Distinction</span></span>
+          <span class="when">Mar – Oct 2025</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Nivetha Ramanan · Colombo, Sri Lanka</span>
+      <div class="footer-links">
+        <a href="https://github.com/niver3562005" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nivetha-ramanan-2343413b3/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:niver3562005@gmail.com">Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Theme toggle with localStorage persistence
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const label = document.getElementById("themeLabel");
+
+      function getPreferredTheme() {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        icon.textContent = theme === "dark" ? "☀" : "☾";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+
+      applyTheme(getPreferredTheme());
+
+      toggle.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", next);
+        applyTheme(next);
+      });
+
+      // Project category filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projects = document.querySelectorAll(".project-card");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-filter");
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+
+          projects.forEach(function (card) {
+            const cats = card.getAttribute("data-category") || "";
+            card.hidden = filter !== "all" && !cats.split(" ").includes(filter);
+          });
+        });
+      });
+
+      // Copy email button
+      const copyBtn = document.getElementById("copyEmail");
+      const feedback = document.getElementById("copyFeedback");
+      let timer;
+
+      copyBtn.addEventListener("click", function () {
+        const email = copyBtn.getAttribute("data-email");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(showFeedback);
+        } else {
+          showFeedback();
+        }
+      });
+
+      function showFeedback() {
+        clearTimeout(timer);
+        feedback.classList.add("show");
+        timer = setTimeout(function () {
+          feedback.classList.remove("show");
+        }, 2000);
+      }
+    })();
+  </script>
+</body>
+</html>
